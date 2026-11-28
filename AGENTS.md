@@ -10,11 +10,11 @@
 Use the latest tag from `VERSION.md` in examples; update these if the tag changes.
 - Build the image locally:
   ```sh
-  docker image build -t kernel528/postgres:18.6.0-260907 -f Dockerfile .
+  docker image build -t kernel528/postgres:18.7.0-261128 -f Dockerfile .
   ```
 - Run a container:
   ```sh
-  docker run -it -d -p 5432:5432 --name postgres-local -e POSTGRES_PASSWORD=password -d kernel528/postgres:18.6.0-260907
+  docker run -it -d -p 5432:5432 --name postgres-local -e POSTGRES_PASSWORD=password -d kernel528/postgres:18.7.0-261128
   ```
 - Manual smoke test (inside container):
   ```sh
