@@ -11,12 +11,12 @@ Based on: [Postgres Official Docker - Alpine](https://github.com/docker-library/
 
 ## Build
 ```
-docker image build -t kernel528/postgres:18.6.0-261110 -f Dockerfile .
+docker image build -t kernel528/postgres:18.7.0-261128 -f Dockerfile .
 ```
 
 ## Run
 ```
-docker run -it -d -p 5432:5432 --name postgres-local -e POSTGRES_PASSWORD=password --hostname=postgres-local -d kernel528/postgres:18.6.0-261110
+docker run -it -d -p 5432:5432 --name postgres-local -e POSTGRES_PASSWORD=password --hostname=postgres-local -d kernel528/postgres:18.7.0-261128
 ```
 
 ## Configuration
@@ -43,8 +43,15 @@ docker run -it -d \
   -e POSTGRES_PASSWORD=password \
   -v postgres-data:/var/lib/postgresql \
   -v "$(pwd)/sample-postgres-db.sql:/docker-entrypoint-initdb.d/01-sample.sql:ro" \
-  kernel528/postgres:18.6.0-261110
+  kernel528/postgres:18.7.0-261128
 ```
+
+## Upgrading to PostgreSQL 18.7
+
+- A dump/restore is not required when upgrading from PostgreSQL 18.x.
+- Review the [18.7 release notes](https://www.postgresql.org/docs/18/release-18-7.html) for affected indexes that need `REINDEX`.
+- If using incremental backups, take a new full backup after updating and use it as the basis for subsequent incremental backups.
+- Rebuild external C-language extensions for full protection from the composite-type fixes; some extensions may also require source changes.
 
 ## Tagging
 - Major-version tags track PostgreSQL release lines (for example, `18` or `16`).
@@ -59,7 +66,7 @@ This independent repository is coordinated by [`docker-workspace`](https://githu
 
 - Pull requests targeting `18` run rootless exact-image PostgreSQL checks, including a disposable-volume initialization, SQL write, clean shutdown, restart, and readback; the job publishes nothing.
 - Pushes to `18` build and smoke-test a fresh DIND candidate before a separate credentialed step publishes a unique build-number candidate tag.
-- Git tags from reviewed `main` use `18.6.0-YYMMDD`; the tag pipeline freshly builds and smoke-tests the immutable release before moving `18` and `latest`.
+- Git tags from reviewed `main` use `18.7.0-YYMMDD`; the tag pipeline freshly builds and smoke-tests the immutable release before moving `18` and `latest`.
 - Candidate tags are not deployment inputs. The CI test volume is temporary; no Swarm volume or production data is changed.
 - This repository is public and trusted in Drone; add it to the isolated runner's exact repository allowlist only after pipeline review. Rootless PR jobs receive no registry credentials.
 
@@ -82,7 +89,7 @@ exit         # container
 ### From another host or container
 If you have `psql` installed locally, or run it from a separate container:
 ```
-docker container run -it --rm --name psql-client --hostname psql-client kernel528/postgres:18.6.0-261110 psql -h 192.168.1.110 -U postgres
+docker container run -it --rm --name psql-client --hostname psql-client kernel528/postgres:18.7.0-261128 psql -h 192.168.1.110 -U postgres
 <password>
 select VERSION();
 \q
