@@ -1,4 +1,4 @@
-FROM kernel528/alpine:3.24.4_1
+FROM kernel528/alpine:3.25.1_1
 
 # Based on: https://github.com/docker-library/postgres/blob/master/16/alpine3.21/Dockerfile
 
@@ -30,6 +30,8 @@ RUN set -eux; \
 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; \
 	\
 # verify the signature
+# Bound GnuPG descriptor cleanup on hosts with a very high open-file limit.
+	ulimit -n 65536; \
 	export GNUPGHOME="$(mktemp -d)"; \
 	GOSU_KEY_FINGERPRINT='B42F6819007F00F88E364FD4036A9C25BF357DD4'; \
 	wget -O /usr/local/bin/gosu-key.asc "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x${GOSU_KEY_FINGERPRINT}"; \
